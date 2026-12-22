@@ -13,7 +13,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=platform-1.11.6" />
+  <script>
+    /* Aplica as preferências antes da primeira pintura: sem flash de tema escuro para quem usa o claro. */
+    (function (root) {
+      try {
+        if (localStorage.getItem('zoinho-games-theme') === 'light') { root.dataset.theme = 'light'; root.style.colorScheme = 'light'; }
+        var size = localStorage.getItem('zoinho-games-font-size-v1');
+        var family = localStorage.getItem('zoinho-games-font-family-v1');
+        if (size) root.dataset.fontSize = size;
+        if (family) root.dataset.fontFamily = family;
+      } catch (_) {}
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="styles.css?v=platform-1.12.0" />
 </head>
 <body>
   <a class="skip-link" href="#catalogo">Pular para o catálogo</a>
@@ -28,7 +40,7 @@
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Navegação principal">
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal" data-i18n-aria-label="navLabel">
         <a href="#inicio" data-i18n="navHome">Início</a>
         <a href="#catalogo" data-i18n="navGames">Jogos</a>
         <a href="#sobre" data-i18n="navAbout">Sobre</a>
@@ -44,9 +56,12 @@
           <span class="account-avatar" id="accountAvatar" aria-hidden="true">?</span>
           <span class="account-button-copy"><strong id="accountButtonTitle" data-i18n="accountLogin">Entrar</strong><small id="accountButtonSubtitle" data-i18n="accountCloudOff">Cloud Save desligado</small></span>
         </button>
-        <button class="settings-button" id="openSettings" type="button">
+        <button class="settings-button" id="openSettings" type="button" aria-label="Configurações" data-i18n-aria-label="settings">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.09a1.7 1.7 0 0 0-1.1-1.58 1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.09a1.7 1.7 0 0 0 1.58-1.1 1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.09a1.7 1.7 0 0 0 1.1 1.58 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.15.37.36.7.6 1 .3.3.69.47 1.1.5h.09v4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></svg>
           <span data-i18n="settings">Configurações</span>
+        </button>
+        <button class="icon-button nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu" data-i18n-aria-label="menuOpen">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
         </button>
       </div>
     </div>
@@ -71,17 +86,17 @@
             <a class="button button-ghost" href="#sobre" data-i18n="knowProject">Conhecer o projeto</a>
           </div>
           <dl class="hero-stats" aria-label="Estatísticas do catálogo">
-            <div><dt id="statGamesCount">12</dt><dd data-i18n="statGames">jogos disponíveis</dd></div>
+            <div><dt id="statGamesCount">19</dt><dd data-i18n="statGames">jogos disponíveis</dd></div>
             <div><dt>100%</dt><dd data-i18n="statBrowser">direto no navegador</dd></div>
             <div><dt>PC</dt><dd data-i18n="statPlatform">plataforma atual</dd></div>
           </dl>
         </div>
 
         <aside class="featured-card" aria-label="Jogo em destaque">
-          <div class="featured-art" id="featuredArt">
-            <img id="featuredArtImage" class="cover-image" src="assets/covers/chrono-shards.png" alt="Capa de Chrono Shards" />
+          <button class="featured-art game-details" id="featuredArt" type="button" data-game-id="chrono-shards" aria-label="Ver detalhes de Chrono Shards">
+            <img id="featuredArtImage" class="cover-image" src="assets/covers/webp/chrono-shards-1280.webp" data-fallback="assets/covers/chrono-shards.png" alt="" fetchpriority="high" />
             <span class="featured-kicker" data-i18n="featured">EM DESTAQUE</span>
-          </div>
+          </button>
           <div class="featured-body">
             <div>
               <span class="platform-badge">PC</span>
@@ -89,7 +104,7 @@
               <p id="featuredDescription" data-i18n="chronoShort">Sobreviva ao caos temporal e domine combinações poderosas.</p>
             </div>
             <a class="round-action" id="featuredLink" href="https://chrono-shard.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Jogar jogo em destaque">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              <svg class="icon play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
             </a>
           </div>
         </aside>
@@ -98,7 +113,7 @@
 
     <section class="catalog-section" id="catalogo">
       <div class="shell">
-        <div class="section-heading">
+        <div class="section-heading" data-reveal>
           <div>
             <span class="section-kicker" data-i18n="catalogKicker">CATÁLOGO</span>
             <h2 data-i18n="catalogTitle">Escolha sua próxima partida</h2>
@@ -106,12 +121,14 @@
           <p data-i18n="catalogDescription">Um catálogo em expansão com ação, estratégia, ritmo, corrida e muito mais.</p>
         </div>
 
-        <div class="catalog-toolbar">
+        <div class="catalog-toolbar" data-reveal>
           <label class="search-field">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
             <span class="sr-only" data-i18n="searchLabel">Buscar jogo</span>
             <input id="gameSearch" type="search" autocomplete="off" placeholder="Buscar por nome ou gênero..." data-i18n-placeholder="searchPlaceholder" />
+            <kbd class="search-key" aria-hidden="true">/</kbd>
           </label>
+          <span class="catalog-count" id="catalogCount" role="status"></span>
           <div class="filter-group" role="group" aria-label="Filtrar jogos">
             <button class="filter-chip is-active" type="button" data-filter="all" data-i18n="filterAll">Todos</button>
             <button class="filter-chip" type="button" data-filter="action" data-i18n="filterAction">Ação</button>
@@ -119,6 +136,11 @@
             <button class="filter-chip" type="button" data-filter="strategy" data-i18n="filterStrategy">Estratégia</button>
             <button class="filter-chip" type="button" data-filter="rpg" data-i18n="filterRpg">RPG</button>
             <button class="filter-chip" type="button" data-filter="multiplayer" data-i18n="filterMultiplayer">Multiplayer</button>
+            <button class="filter-chip" type="button" data-filter="arcade" data-i18n="filterArcade">Arcade</button>
+            <button class="filter-chip" type="button" data-filter="shooter" data-i18n="filterShooter">Tiro</button>
+            <button class="filter-chip" type="button" data-filter="racing" data-i18n="filterRacing">Corrida</button>
+            <button class="filter-chip" type="button" data-filter="puzzle" data-i18n="filterPuzzle">Puzzle</button>
+            <button class="filter-chip" type="button" data-filter="simulation" data-i18n="filterSimulation">Simulação</button>
           </div>
         </div>
 
@@ -136,12 +158,12 @@
     <section class="about-section" id="sobre">
       <div class="shell about-layout">
         <div class="about-index" aria-hidden="true">ZG</div>
-        <div class="about-copy">
+        <div class="about-copy" data-reveal>
           <span class="section-kicker" data-i18n="aboutKicker">SOBRE A ZOINHO GAMES</span>
           <h2 data-i18n="aboutTitle">Jogos independentes. Ideias sem limite.</h2>
           <p data-i18n="aboutDescription">A ZOINHO GAMES reúne jogos de Z01NH0 e projetos de criadores parceiros em um só catálogo, com foco em experiências marcantes e diversão direta no navegador.</p>
         </div>
-        <div class="about-points">
+        <div class="about-points" data-reveal>
           <article><span>01</span><div><h3 data-i18n="pointOneTitle">Feito de forma independente</h3><p data-i18n="pointOneText">Cada projeto nasce de ideias próprias e evolui com novas atualizações.</p></div></article>
           <article><span>02</span><div><h3 data-i18n="pointTwoTitle">Jogue sem instalar</h3><p data-i18n="pointTwoText">Abra no navegador, escolha um jogo e comece a jogar.</p></div></article>
           <article><span>03</span><div><h3 data-i18n="pointThreeTitle">Catálogo em expansão</h3><p data-i18n="pointThreeText">Mais jogos, capas, previews e novidades chegarão ao portal.</p></div></article>
@@ -153,7 +175,7 @@
       <div class="support-orb support-orb-one" aria-hidden="true"></div>
       <div class="support-orb support-orb-two" aria-hidden="true"></div>
       <div class="shell support-layout">
-        <div class="support-copy">
+        <div class="support-copy" data-reveal>
           <span class="section-kicker" data-i18n="supportKicker">SUPORTE E CONTATO</span>
           <h2 data-i18n="supportTitle">Sua opinião também faz parte dos nossos jogos.</h2>
           <p data-i18n="supportDescription">Caso tenha algum problema, reclamação ou até ideias do que podemos melhorar, entre em contato conosco!</p>
@@ -180,7 +202,7 @@
           </div>
         </div>
 
-        <aside class="support-card">
+        <aside class="support-card" data-reveal>
           <div class="support-card-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
           </div>
@@ -433,26 +455,33 @@
 
   <dialog class="modal game-modal" id="gameModal" aria-labelledby="gameModalTitle">
     <div class="modal-panel game-modal-panel">
-      <div class="game-modal-art" id="gameModalArt" aria-hidden="true"></div>
-      <div class="game-modal-content">
-        <button class="icon-button game-modal-close" id="closeGameModal" type="button" aria-label="Fechar detalhes">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-        </button>
-        <span class="section-kicker" id="gameModalKicker">JOGO</span>
-        <h2 id="gameModalTitle"></h2>
-        <p id="gameModalDescription"></p>
+      <button class="icon-button game-modal-close" id="closeGameModal" type="button" aria-label="Fechar detalhes" data-i18n-aria-label="closeDetails">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <!-- Só esta área rola; o rodapé com "Jogar agora" fica sempre visível. -->
+      <div class="game-modal-scroll" id="gameModalScroll" tabindex="-1">
+        <div class="game-modal-art" id="gameModalArt"></div>
+        <div class="game-modal-content">
+          <span class="section-kicker" id="gameModalKicker">JOGO</span>
+          <h2 id="gameModalTitle"></h2>
+          <div id="gameModalRating"></div>
+          <p id="gameModalDescription"></p>
+          <div class="game-modal-genres" id="gameModalGenresBlock"><h3 data-i18n="genres">Gêneros</h3><div class="genre-list" id="gameModalGenres"></div></div>
+        </div>
         <dl class="detail-list">
           <div><dt data-i18n="platform">Plataforma</dt><dd id="gameModalPlatform">PC</dd></div>
           <div><dt data-i18n="mode">Modo</dt><dd id="gameModalMode"></dd></div>
           <div><dt data-i18n="createdOn">Data de criação</dt><dd id="gameModalCreatedAt" class="date-value date-loading">Carregando...</dd></div>
           <div><dt data-i18n="lastUpdated">Última atualização</dt><dd id="gameModalUpdatedAt" class="date-value date-loading">Carregando...</dd></div>
-          <div><dt data-i18n="genres">Gêneros</dt><dd id="gameModalGenres"></dd></div>
           <div><dt data-i18n="createdBy">Criado por</dt><dd id="gameModalCreator">Z01NH0</dd></div>
         </dl>
-        <a class="button button-primary" id="gameModalLink" target="_blank" rel="noopener noreferrer">
+      </div>
+      <div class="game-modal-footer">
+        <a class="button button-primary button-play" id="gameModalLink" target="_blank" rel="noopener noreferrer">
           <svg class="icon play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
           <span data-i18n="playNow">Jogar agora</span>
         </a>
+        <button class="button button-ghost" id="gameModalReviews" type="button" data-i18n="reviewsButton">Avaliações</button>
       </div>
     </div>
   </dialog>
@@ -461,7 +490,7 @@
   <dialog class="modal review-modal" id="reviewModal" aria-labelledby="reviewModalTitle">
     <div class="modal-panel review-panel">
       <div class="modal-header">
-        <div><span class="section-kicker">COMUNIDADE</span><h2 id="reviewModalTitle">Avaliações</h2><p class="review-game-name" id="reviewGameName">—</p></div>
+        <div><span class="section-kicker" data-i18n="communityKicker">COMUNIDADE</span><h2 id="reviewModalTitle">Avaliações</h2><p class="review-game-name" id="reviewGameName">—</p></div>
         <button class="icon-button close-modal" id="closeReviewModal" type="button" aria-label="Fechar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <div class="review-overview">
@@ -617,6 +646,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=platform-1.11.2"></script>
-  <script src="app.js?v=platform-1.11.6"></script>
+  <script src="app.js?v=platform-1.12.0"></script>
 </body>
 </html>
