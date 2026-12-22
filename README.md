@@ -1,4 +1,4 @@
-# 🎮 ZOINHO GAMES — Platform v1.11.1
+# 🎮 ZOINHO GAMES — Platform v1.12.0
 
 A ZOINHO GAMES é o portal central da plataforma: catálogo, conta, perfis, avaliações, títulos, administração e Cloud Save entre jogos hospedados em domínios diferentes.
 
@@ -9,6 +9,13 @@ A ZOINHO GAMES é o portal central da plataforma: catálogo, conta, perfis, aval
 - **Storage Bridge**: comunicação Portal ↔ jogo via `postMessage`, com `WindowProxy`, origin, nonce, `gameId`, `userId` e protocolo validados.
 - **Cloud Save**: cópia sincronizada do save local. O token Supabase nunca é enviado ao jogo.
 - **Catálogo**: carregado da tabela `games` com fallback local; a vitrine pública é ordenada alfabeticamente.
+
+## v1.12.0 — Interface
+
+- Detalhes do jogo: capa sem recorte, só o conteúdo rola e "Jogar agora" fica sempre visível.
+- Catálogo responsivo de verdade no celular, menu mobile, novos filtros e busca por gênero/tag.
+- Capas locais servidas em WebP (`assets/covers/webp/<nome>-640.webp` e `-1280.webp`). Os PNG continuam como original e fallback: ao adicionar um PNG novo em `assets/covers`, gere também as duas versões WebP. Capas enviadas pelo Painel Administrativo não precisam disso.
+- Sem SQL novo e sem alteração no protocolo de Cloud Save.
 
 ## v1.11.1 — Game Shell + Auto Audio Boot
 

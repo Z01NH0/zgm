@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const ZOINHO_CLOUD_BUILD = '1.11.6';
+  const ZOINHO_CLOUD_BUILD = '1.12.0';
   window.__ZOINHO_CLOUD_BUILD = ZOINHO_CLOUD_BUILD;
   console.info(`[ZOINHO Cloud] Portal build ${ZOINHO_CLOUD_BUILD}`);
 
@@ -191,7 +191,23 @@
       filterStrategy: 'Estratégia',
       filterRpg: 'RPG',
       filterMultiplayer: 'Multiplayer',
-      available: 'Disponível',
+      filterArcade: 'Arcade',
+      filterShooter: 'Tiro',
+      filterRacing: 'Corrida',
+      filterPuzzle: 'Puzzle',
+      filterSimulation: 'Simulação',
+      navLabel: 'Navegação principal',
+      menuOpen: 'Abrir menu',
+      menuClose: 'Fechar menu',
+      viewDetails: 'Ver detalhes',
+      viewDetailsOf: 'Ver detalhes de {name}',
+      coverOf: 'Capa de {name}',
+      playFeatured: 'Jogar {name}',
+      closeDetails: 'Fechar detalhes',
+      reviewsButton: 'Avaliações',
+      communityKicker: 'COMUNIDADE',
+      gamesFoundOne: '1 jogo',
+      gamesFound: '{n} jogos',
       playNow: 'Jogar agora',
       emptyTitle: 'Nenhum jogo encontrado',
       emptyDescription: 'Tente outro nome, gênero ou remova o filtro atual.',
@@ -452,7 +468,23 @@
       filterStrategy: 'Strategy',
       filterRpg: 'RPG',
       filterMultiplayer: 'Multiplayer',
-      available: 'Available',
+      filterArcade: 'Arcade',
+      filterShooter: 'Shooter',
+      filterRacing: 'Racing',
+      filterPuzzle: 'Puzzle',
+      filterSimulation: 'Simulation',
+      navLabel: 'Main navigation',
+      menuOpen: 'Open menu',
+      menuClose: 'Close menu',
+      viewDetails: 'View details',
+      viewDetailsOf: 'View details for {name}',
+      coverOf: '{name} cover',
+      playFeatured: 'Play {name}',
+      closeDetails: 'Close details',
+      reviewsButton: 'Reviews',
+      communityKicker: 'COMMUNITY',
+      gamesFoundOne: '1 game',
+      gamesFound: '{n} games',
       playNow: 'Play now',
       emptyTitle: 'No games found',
       emptyDescription: 'Try another name or genre, or remove the current filter.',
@@ -1131,7 +1163,7 @@
   function communityCopy() {
     return currentLanguage === 'en' ? {
       ratingEmpty: 'No ratings yet', ratingCount: n => `${n} rating${n === 1 ? '' : 's'}`,
-      rateGame: 'Rate this game', reviewsTitle: 'Community reviews', yourReview: 'Your review',
+      rateGame: 'Rate this game', rateShort: 'Rate', loading: 'Loading...', reviewsTitle: 'Community reviews', yourReview: 'Your review',
       commentPlaceholder: 'What did you think of the game? (optional, up to 800 characters)',
       publishReview: 'Publish review', updateReview: 'Save changes', deleteReview: 'Delete', editReview: 'Edit', cancelEdit: 'Cancel edit', ownReviewBadge: 'Your review', editingReview: 'Editing your review',
       loginToReview: 'Sign in to rate and comment.', loginAction: 'Sign in or create account',
@@ -1139,8 +1171,8 @@
       reviewDeleteConfirm: 'Delete your review for this game?', profileRequired: 'Choose a nickname in your account profile before posting a review.', reviewHidden: 'This review was hidden by moderation. You can delete it, but it cannot be edited while hidden.', verified: 'Verified player', edited: 'edited',
       noComments: 'No community reviews yet. Someone has to be first.', noOtherComments: 'No other community reviews yet.', ratingAria: value => `${value.toFixed(1)} out of 5 stars`
     } : {
-      ratingEmpty: 'Sem avaliações', ratingCount: n => `${n} avaliação${n === 1 ? '' : 'ões'}`,
-      rateGame: 'Avaliar este jogo', reviewsTitle: 'Avaliações da comunidade', yourReview: 'Sua avaliação',
+      ratingEmpty: 'Sem avaliações', ratingCount: n => `${n} ${n === 1 ? 'avaliação' : 'avaliações'}`,
+      rateGame: 'Avaliar este jogo', rateShort: 'Avaliar', loading: 'Carregando...', reviewsTitle: 'Avaliações da comunidade', yourReview: 'Sua avaliação',
       commentPlaceholder: 'O que você achou do jogo? (opcional, até 800 caracteres)',
       publishReview: 'Publicar avaliação', updateReview: 'Salvar alterações', deleteReview: 'Excluir', editReview: 'Editar', cancelEdit: 'Cancelar edição', ownReviewBadge: 'Sua avaliação', editingReview: 'Editando sua avaliação',
       loginToReview: 'Entre em uma conta para avaliar e comentar.', loginAction: 'Entrar ou criar conta',
@@ -1253,7 +1285,7 @@
     const copy = communityCopy();
     const stats = reviewStats.get(gameId) || { average: 0, count: 0 };
     const label = stats.count ? `${stats.average.toFixed(1).replace('.', currentLanguage === 'en' ? '.' : ',')} · ${copy.ratingCount(stats.count)}` : copy.ratingEmpty;
-    return `<div class="game-rating-row"><button class="rating-summary" type="button" data-open-reviews="${gameId}" aria-label="${copy.reviewsTitle}: ${label}"><span class="rating-stars">${starFillMarkup(stats.average)}</span><span class="rating-number">${stats.count ? stats.average.toFixed(1).replace('.', currentLanguage === 'en' ? '.' : ',') : '—'}</span><span class="rating-count">${stats.count ? `(${stats.count})` : ''}</span></button><button class="review-star-button" type="button" data-rate-game="${gameId}" aria-label="${copy.rateGame}" title="${copy.rateGame}">☆</button></div>`;
+    return `<div class="game-rating-row"><button class="rating-summary" type="button" data-open-reviews="${gameId}" aria-label="${copy.reviewsTitle}: ${label}"><span class="rating-stars">${starFillMarkup(stats.average)}</span><span class="rating-number">${stats.count ? stats.average.toFixed(1).replace('.', currentLanguage === 'en' ? '.' : ',') : '—'}</span><span class="rating-count">${stats.count ? `(${stats.count})` : ''}</span></button><button class="review-star-button" type="button" data-rate-game="${gameId}" aria-label="${copy.rateGame}" title="${copy.rateGame}">${copy.rateShort}</button></div>`;
   }
 
   async function loadCurrentUserRole(expectedUserId = authUser?.id || null) {
@@ -1377,11 +1409,6 @@
     if (!child) showToast(currentLanguage === 'en' ? 'The browser blocked the new tab.' : 'O navegador bloqueou a nova aba. Libere pop-ups para jogar.');
     else if (authUser && !guestMode) void markGamePlayed(game.id);
     return child;
-  }
-
-  function bindGameLaunchers() {
-    // v1.11 usa delegação única no document. Isso evita listeners duplicados quando
-    // o catálogo é renderizado novamente por idioma, filtros ou atualização Cloud.
   }
 
   function cloudRowToSnapshot(gameId, row) {
@@ -2212,6 +2239,7 @@
   let currentOpenGameId = null;
   let gameDates = {};
   let datesLoaded = false;
+  let renderedCatalogMarkup = null;
   let toastTimer;
 
   function getCopy() {
@@ -3609,7 +3637,7 @@
         const image = String(game.image_url || '');
         const genres = currentLanguage === 'en' ? (game.genres_en || game.genres_pt || '') : (game.genres_pt || game.genres_en || '');
         const when = formatReviewDate(game.last_played_at);
-        return `<article class="public-game-card">${image ? `<img src="${escapeAttr(image)}" alt="" loading="lazy" />` : '<div class="public-game-placeholder">ZG</div>'}<div><strong>${escapeHtml(game.title || game.game_id || 'Jogo')}</strong>${genres ? `<p>${escapeHtml(genres)}</p>` : ''}<small>${escapeHtml(copy.publicProfileLastPlayed)}: ${escapeHtml(when || copy.dateUnavailable)}</small></div></article>`;
+        return `<article class="public-game-card">${image ? `${coverMarkup(image, { sizes: '96px' })}` : '<div class="public-game-placeholder">ZG</div>'}<div><strong>${escapeHtml(game.title || game.game_id || 'Jogo')}</strong>${genres ? `<p>${escapeHtml(genres)}</p>` : ''}<small>${escapeHtml(copy.publicProfileLastPlayed)}: ${escapeHtml(when || copy.dateUnavailable)}</small></div></article>`;
       }).join('') : `<div class="public-profile-empty">${escapeHtml(copy.publicProfileNoGames)}</div>`;
     }
 
@@ -3825,11 +3853,12 @@
     if (!supabaseClient) return;
     const copy = communityCopy();
     const list = document.getElementById('communityReviewList');
-    if (list) list.innerHTML = '<div class="community-review-empty">Carregando...</div>';
+    if (list) list.innerHTML = `<div class="community-review-empty">${escapeHtml(copy.loading)}</div>`;
     try {
       const reviewRequest = supabaseClient.rpc('zoinho_get_game_reviews', { p_game_id: gameId, p_limit: 50, p_offset: 0 });
       const ownRequest = authUser ? supabaseClient.from('game_reviews').select('id,user_id,game_id,rating,comment,is_hidden,created_at,updated_at').eq('user_id', authUser.id).eq('game_id', gameId).maybeSingle() : Promise.resolve({ data:null, error:null });
       const [reviewsResult, ownResult] = await Promise.all([reviewRequest, ownRequest]);
+      if (reviewDialogGameId !== gameId) return; // o usuário já abriu outro jogo (ou fechou)
       if (reviewsResult.error) throw reviewsResult.error;
       if (ownResult.error) console.warn('[ZOINHO Reviews] Falha ao carregar a própria avaliação.', ownResult.error);
       reviewDialogOwnReview = ownResult.data || null;
@@ -3995,20 +4024,52 @@
   async function adminClearReviewComment(id){if(!['admin','moderator'].includes(currentUserRole)||!confirm('Remover somente o comentário e manter a nota desta avaliação?'))return;const {error}=await supabaseClient.from('game_reviews').update({comment:''}).eq('id',id);if(error)return showToast(error.message);await loadAdminReviews();if(reviewDialogGameId)await loadReviewDialog(reviewDialogGameId);showToast('Comentário removido.');}
   async function adminDeleteReview(id){if(!['admin','moderator'].includes(currentUserRole)||!confirm('Excluir definitivamente esta avaliação?'))return;const {error}=await supabaseClient.from('game_reviews').delete().eq('id',id);if(error)return showToast(error.message);await loadAdminReviews();await loadReviewStats({rerender:true});renderAdminOverview()}
 
-  function createCard(game, displayOrder = 0) {
+  // As capas PNG do repositório têm ~3,5 MB cada. Para elas existem versões WebP geradas em
+  // assets/covers/webp; qualquer outra URL (ex.: Supabase Storage) é usada como está. Se a
+  // versão WebP não existir, o listener de erro abaixo volta para a imagem original.
+  function coverVariants(url) {
+    const match = /^\/?assets\/covers\/([\w-]+)\.png$/.exec(String(url || ''));
+    if (!match) return null;
+    const base = `assets/covers/webp/${match[1]}`;
+    return { small: `${base}-640.webp`, large: `${base}-1280.webp` };
+  }
+
+  function coverMarkup(url, { alt = '', sizes = '100vw', className = '', lazy = true } = {}) {
+    if (!url) return '';
+    const variants = coverVariants(url);
+    const source = variants
+      ? `srcset="${escapeAttr(variants.small)} 640w, ${escapeAttr(variants.large)} 1280w" sizes="${escapeAttr(sizes)}" src="${escapeAttr(variants.small)}" data-fallback="${escapeAttr(url)}"`
+      : `src="${escapeAttr(url)}"`;
+    return `<img${className ? ` class="${className}"` : ''}${lazy ? ' loading="lazy"' : ''} decoding="async" ${source} alt="${escapeAttr(alt)}" />`;
+  }
+
+  document.addEventListener('error', event => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement)) return;
+    const fallback = image.dataset.fallback;
+    if (fallback) {
+      delete image.dataset.fallback;
+      image.removeAttribute('srcset');
+      image.src = fallback;
+    } else if (image.classList.contains('cover-image')) image.classList.add('is-broken');
+  }, true);
+
+  function createCard(game) {
     const copy = getCopy();
     const tags = game.tags?.[currentLanguage] || game.tags?.['pt-BR'] || [];
     const platform = game.platform?.[currentLanguage] || 'PC';
     const short = game.short?.[currentLanguage] || game.short?.['pt-BR'] || '';
+    const detailsLabel = copy.viewDetailsOf.replace('{name}', game.title);
+    // A busca promete "nome ou gênero": indexa gêneros e tags nos dois idiomas, não só as chaves internas.
+    const search = normalize([game.title, game.kicker, game.creator, short, ...(game.categories || []), ...Object.values(game.tags || {}).flat(), ...Object.values(game.genres || {})].join(' '));
     return `
-      <article class="game-card" data-game="${escapeAttr(game.id)}" data-categories="${escapeAttr((game.categories || []).join(' '))}">
-        <div class="game-art">
-          <img class="cover-image" src="${escapeAttr(game.image || '')}" alt="Capa de ${escapeAttr(game.title)}" loading="lazy" />
-          <div class="art-topline"><span class="game-number">${String(displayOrder || 0).padStart(2, '0')}</span><span>${escapeHtml(game.kicker || 'JOGO')}</span></div>
-          <span class="art-title">${escapeHtml(game.title)}</span>
-        </div>
+      <article class="game-card" data-game="${escapeAttr(game.id)}" data-categories="${escapeAttr((game.categories || []).join(' '))}" data-search="${escapeAttr(search)}">
+        <button class="game-art game-details" type="button" data-game-id="${escapeAttr(game.id)}" aria-label="${escapeAttr(detailsLabel)}">
+          ${coverMarkup(game.image, { className: 'cover-image', sizes: '(max-width: 600px) 92vw, 320px' })}
+          <span class="game-art-hint" aria-hidden="true">${escapeHtml(copy.viewDetails)}</span>
+        </button>
         <div class="game-content">
-          <div class="game-meta"><span class="platform-badge">${escapeHtml(platform)}</span><span class="availability"><i></i><span>${escapeHtml(copy.available)}</span></span></div>
+          <div class="game-meta"><span class="section-kicker">${escapeHtml(game.kicker || 'JOGO')}</span><span class="platform-badge">${escapeHtml(platform)}</span></div>
           <h3>${escapeHtml(game.title)}</h3>
           ${ratingSummaryMarkup(game.id)}
           <p>${escapeHtml(short)}</p>
@@ -4018,7 +4079,7 @@
               <svg class="icon play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
               <span>${escapeHtml(copy.playNow)}</span>
             </a>
-            <button class="button button-square game-details" type="button" data-game-id="${escapeAttr(game.id)}" aria-label="Ver detalhes de ${escapeAttr(game.title)}">
+            <button class="button button-square game-details" type="button" data-game-id="${escapeAttr(game.id)}" aria-label="${escapeAttr(detailsLabel)}" title="${escapeAttr(copy.viewDetails)}">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg>
             </button>
           </div>
@@ -4027,25 +4088,46 @@
   }
 
   function renderCatalog() {
-    gamesGrid.innerHTML = games.map((game, index) => createCard(game, index + 1)).join('');
-    bindGameLaunchers();
-    document.querySelectorAll('.game-details').forEach(button => {
-      button.addEventListener('click', () => openGameDetails(button.dataset.gameId));
-    });
-    document.querySelectorAll('[data-open-reviews]').forEach(button => button.addEventListener('click', () => { void openReviewDialog(button.dataset.openReviews); }));
-    document.querySelectorAll('[data-rate-game]').forEach(button => button.addEventListener('click', () => { void openReviewDialog(button.dataset.rateGame, { focusEditor:true }); }));
+    const markup = games.map(createCard).join('');
+    // O boot chama esta função várias vezes (idioma, avaliações, nuvem). Sem mudança real,
+    // manter o DOM evita piscar as capas e perder o foco do teclado.
+    if (markup !== renderedCatalogMarkup) {
+      renderedCatalogMarkup = markup;
+      gamesGrid.innerHTML = markup;
+    }
     filterGames();
+  }
+
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+
+  function animateCards(cards) {
+    if (reduceMotion?.matches) return;
+    cards.slice(0, 12).forEach((card, index) => {
+      card.animate?.([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: index * 30, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+    });
   }
 
   function renderFeatured() {
     const featuredGame = games.find(game => game.featured) || games[0];
     if (!featuredGame) return;
-    document.getElementById('featuredArtImage').src = featuredGame.image;
-    document.getElementById('featuredArtImage').alt = `${featuredGame.title} cover`;
+    const featuredImage = document.getElementById('featuredArtImage');
+    const variants = coverVariants(featuredGame.image);
+    const featuredSource = variants?.large || featuredGame.image || '';
+    if (featuredImage.dataset.cover !== featuredSource) {
+      featuredImage.dataset.cover = featuredSource;
+      featuredImage.classList.remove('is-broken');
+      if (variants) featuredImage.dataset.fallback = featuredGame.image;
+      else delete featuredImage.dataset.fallback;
+      if (featuredImage.getAttribute('src') !== featuredSource) featuredImage.src = featuredSource;
+    }
+    const featuredArt = document.getElementById('featuredArt');
+    featuredArt.dataset.gameId = featuredGame.id;
+    featuredArt.setAttribute('aria-label', getCopy().viewDetailsOf.replace('{name}', featuredGame.title));
     document.getElementById('featuredTitle').textContent = featuredGame.title;
     document.getElementById('featuredDescription').textContent = featuredGame.short[currentLanguage];
     const featuredLink = document.getElementById('featuredLink');
     featuredLink.href = featuredGame.url;
+    featuredLink.setAttribute('aria-label', getCopy().playFeatured.replace('{name}', featuredGame.title));
     featuredLink.dataset.launchGame = featuredGame.id;
   }
 
@@ -4096,22 +4178,25 @@
   }
 
   function filterGames() {
-    const query = normalize(searchInput.value.trim());
-    const cards = [...document.querySelectorAll('.game-card')];
+    const terms = normalize(searchInput.value).split(/\s+/).filter(Boolean);
+    const cards = [...gamesGrid.querySelectorAll('.game-card')];
+    const appeared = [];
     let visibleCount = 0;
 
     cards.forEach(card => {
-      const title = normalize(card.querySelector('h3').textContent);
-      const categories = normalize(card.dataset.categories || '');
-      const description = normalize(card.querySelector('.game-content > p').textContent);
-      const matchesSearch = !query || `${title} ${categories} ${description}`.includes(query);
-      const matchesFilter = activeFilter === 'all' || categories.includes(activeFilter);
-      const visible = matchesSearch && matchesFilter;
+      const text = card.dataset.search || '';
+      const visible = terms.every(term => text.includes(term))
+        && (activeFilter === 'all' || (card.dataset.categories || '').split(' ').includes(activeFilter));
+      if (visible && card.hidden) appeared.push(card);
       card.hidden = !visible;
       if (visible) visibleCount += 1;
     });
 
+    animateCards(appeared);
     emptyState.hidden = visibleCount > 0;
+    const count = document.getElementById('catalogCount');
+    const label = visibleCount === 1 ? getCopy().gamesFoundOne : getCopy().gamesFound.replace('{n}', visibleCount);
+    if (count && count.textContent !== label) count.textContent = label;
   }
 
   function setActiveFilter(filter) {
@@ -4143,26 +4228,57 @@
     document.body.classList.toggle('modal-open', anyOpen);
   }
 
+  // "Ação, Hack and Slash, RPG e Boss Rush." -> lista de gêneros. Só o último item leva o conector.
+  function splitGenres(text) {
+    const parts = String(text || '').replace(/\.\s*$/, '').split(',').map(part => part.trim()).filter(Boolean);
+    const last = parts.pop();
+    if (!last) return [];
+    const connector = /^(.+) (?:e|and) (.+)$/.exec(last);
+    const isSingleGenre = /^hack (?:e|and) slash$/i.test(last);
+    return connector && !isSingleGenre ? [...parts, connector[1], connector[2]] : [...parts, last];
+  }
+
   function openGameDetails(id, keepOpen = false) {
     const game = games.find(item => item.id === id);
     if (!game) return;
     currentOpenGameId = id;
     const copy = getCopy();
+    const localized = field => game[field]?.[currentLanguage] || game[field]?.['pt-BR'] || '';
+    const cover = coverMarkup(game.image, { className: 'cover-image', alt: copy.coverOf.replace('{name}', game.title), sizes: '(max-width: 760px) 100vw, 460px', lazy: false });
     const art = document.getElementById('gameModalArt');
-    art.innerHTML = `<img class="cover-image" src="${escapeAttr(game.image || '')}" alt="Capa de ${escapeAttr(game.title)}" /><div class="modal-art-overlay"></div><div class="modal-art-label">${escapeHtml(game.kicker || 'JOGO')}</div>`;
+    art.hidden = !cover;
+    art.innerHTML = cover;
     document.getElementById('gameModalKicker').textContent = game.kicker;
     document.getElementById('gameModalTitle').textContent = game.title;
-    document.getElementById('gameModalDescription').textContent = game.description[currentLanguage];
-    document.getElementById('gameModalPlatform').textContent = game.platform?.[currentLanguage] || 'PC';
-    document.getElementById('gameModalMode').textContent = game.mode[currentLanguage];
-    document.getElementById('gameModalGenres').textContent = game.genres[currentLanguage];
+    document.getElementById('gameModalDescription').textContent = localized('description') || localized('short');
+    document.getElementById('gameModalPlatform').textContent = localized('platform') || 'PC';
+    document.getElementById('gameModalMode').textContent = localized('mode') || '—';
+    const genres = splitGenres(localized('genres'));
+    document.getElementById('gameModalGenres').innerHTML = genres.map(genre => `<span>${escapeHtml(genre)}</span>`).join('');
+    document.getElementById('gameModalGenresBlock').hidden = !genres.length;
+    document.getElementById('gameModalRating').innerHTML = ratingSummaryMarkup(game.id);
     document.getElementById('gameModalCreator').textContent = game.creator;
     renderGameDates(game.id);
     const modalLink = document.getElementById('gameModalLink');
     modalLink.href = game.url;
     modalLink.dataset.launchGame = game.id;
-    if (!keepOpen) openModal(gameModal);
+    if (!keepOpen) {
+      openModal(gameModal);
+      document.getElementById('gameModalScroll').scrollTop = 0;
+    }
   }
+
+  // Delegação única: cobre cards, destaque e modal, mesmo depois de re-renderizar o catálogo.
+  document.addEventListener('click', event => {
+    const target = event.target.closest?.('[data-game-id].game-details, [data-open-reviews], [data-rate-game]');
+    if (!target) return;
+    if (target.dataset.openReviews) void openReviewDialog(target.dataset.openReviews);
+    else if (target.dataset.rateGame) void openReviewDialog(target.dataset.rateGame, { focusEditor: true });
+    else openGameDetails(target.dataset.gameId);
+  });
+  document.getElementById('gameModalReviews').addEventListener('click', () => {
+    if (currentOpenGameId) void openReviewDialog(currentOpenGameId);
+  });
 
   document.addEventListener('click', event => {
     const link = event.target.closest?.('[data-launch-game]');
@@ -4327,7 +4443,10 @@
       closeGameShell();
       return;
     }
-    if (event.key === '/' && !settingsModal.open && !gameModal.open && !accountModal.open && document.activeElement !== searchInput) {
+    // O atalho não pode roubar a "/" de quem está digitando (comentário, URL no painel admin etc.).
+    const typing = event.target.closest?.('input, textarea, select, [contenteditable]');
+    const busy = document.querySelector('dialog[open]') || (gameShell && !gameShell.hidden);
+    if (event.key === '/' && !typing && !busy && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
       searchInput.focus();
       document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -4371,6 +4490,7 @@
   });
   document.getElementById('reviewLoginButton')?.addEventListener('click', () => {
     closeModal(reviewModal);
+    closeModal(gameModal);
     if (guestMode) leaveGuestMode({ openLogin:true }); else { setAuthMode('login'); openModal(accountModal); }
   });
 
@@ -4423,6 +4543,50 @@
     const objectUrl = URL.createObjectURL(file); preview.src = objectUrl; preview.onload = () => URL.revokeObjectURL(objectUrl);
   });
 
+
+  // --- Menu mobile ---
+  const mainNav = document.getElementById('mainNav');
+  const navToggle = document.getElementById('navToggle');
+  function setNavOpen(open) {
+    mainNav.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? getCopy().menuClose : getCopy().menuOpen);
+  }
+  navToggle.addEventListener('click', () => setNavOpen(!mainNav.classList.contains('is-open')));
+  mainNav.addEventListener('click', event => { if (event.target.closest('a')) setNavOpen(false); });
+  document.addEventListener('click', event => {
+    if (mainNav.classList.contains('is-open') && !event.target.closest('#mainNav, #navToggle')) setNavOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !mainNav.classList.contains('is-open')) return;
+    setNavOpen(false);
+    navToggle.focus();
+  });
+
+  if ('IntersectionObserver' in window) {
+    // Seção atual destacada no menu.
+    const navLinks = new Map([...mainNav.querySelectorAll('a')].map(link => [link.hash.slice(1), link]));
+    const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((link, id) => {
+        const current = id === entry.target.id;
+        link.classList.toggle('is-current', current);
+        if (current) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+      });
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    navLinks.forEach((_, id) => { const section = document.getElementById(id); if (section) sectionObserver.observe(section); });
+
+    // Entrada suave das seções. A classe só entra aqui: sem JS ou observer, tudo já nasce visível.
+    if (!reduceMotion?.matches) {
+      root.classList.add('has-motion');
+      const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        revealObserver.unobserve(entry.target);
+      }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('[data-reveal]').forEach(element => revealObserver.observe(element));
+    }
+  }
 
   document.getElementById('currentYear').textContent = new Date().getFullYear();
   renderStats();
